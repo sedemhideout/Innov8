@@ -1,0 +1,425 @@
+/* --- CSS Variables for Colors --- */
+:root {
+    --light-blue: #D9EFF7; /* Background / Lightest */
+    --medium-blue: #9BBFC; /* Section Background / Secondary */
+    --dark-purple: #4741A6; /* Text / Primary / Darkest */
+    --accent-yellow: #F9CE69; /* Accent / Hover */
+}
+
+/* --- Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--dark-purple);
+    background-color: var(--light-blue);
+    overflow-x: hidden; /* Prevent horizontal scroll from morphing */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+section {
+    padding: 80px 20px;
+    text-align: center;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+h1, h2 {
+    color: var(--dark-purple);
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 3em;
+}
+
+h2 {
+    font-size: 2.5em;
+}
+
+p {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+/* --- Morphing Animation (General) --- */
+.morph-effect {
+    transition:
+        border-radius 0.7s ease-in-out,
+        transform 0.7s ease-in-out,
+        box-shadow 0.7s ease-in-out,
+        background-color 0.7s ease-in-out;
+    will-change: border-radius, transform, box-shadow, background-color; /* Optimize performance */
+}
+
+.morph-effect:hover {
+    transform: translateY(-5px); /* Lift slightly */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2); /* Deeper shadow */
+}
+
+/* Specific morphing shapes for sections */
+.hero-section, .services-section, .contact-section {
+    border-radius: 40px 10px 40px 10px; /* Initial blob shape */
+}
+
+.hero-section:hover {
+    border-radius: 10px 40px 10px 40px; /* Morph to inverse blob */
+}
+
+.services-section:hover {
+    border-radius: 40px 40px 10px 10px; /* Morph to different shape */
+}
+
+.contact-section:hover {
+    border-radius: 10px 10px 40px 40px; /* Morph to opposite shape */
+}
+
+
+/* --- Header --- */
+header {
+    background-color: var(--dark-purple);
+    color: var(--light-blue);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-radius: 0 0 20px 20px; /* Slightly rounded bottom */
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--accent-yellow); /* Sam codes in accent color */
+}
+
+nav a {
+    color: var(--light-blue);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--accent-yellow);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background: linear-gradient(135deg, var(--medium-blue), var(--light-blue));
+    color: var(--dark-purple);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh; /* Make it take up most of the viewport height */
+    padding-top: 100px; /* Account for sticky header */
+}
+
+.headshot-container {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%; /* Circle shape */
+    overflow: hidden;
+    margin-bottom: 30px;
+    border: 8px solid var(--accent-yellow); /* Yellow border */
+    box-shadow: 0 0 0 10px rgba(249, 206, 105, 0.4), 0 0 20px rgba(0, 0, 0, 0.2); /* Inner and outer shadow */
+    transition: transform 0.4s ease-in-out, border-color 0.4s ease;
+}
+
+.headshot-container:hover {
+    transform: scale(1.05) rotate(2deg);
+    border-color: var(--dark-purple); /* Change border on hover */
+}
+
+.headshot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensure image covers the circle without distortion */
+    display: block;
+}
+
+.hero-section .tagline {
+    font-size: 1.3em;
+    font-weight: 300;
+    max-width: 600px;
+    margin: 0 auto 40px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--accent-yellow);
+    color: var(--dark-purple);
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1em;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, border-radius 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--dark-purple);
+    color: var(--accent-yellow);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    border-radius: 5px 30px 5px 30px; /* Morphing effect on button */
+}
+
+/* --- Services Section --- */
+.services-section {
+    background-color: var(--medium-blue);
+    color: var(--dark-purple);
+}
+
+.service-cards {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.service-card {
+    background-color: var(--light-blue);
+    padding: 30px;
+    border-radius: 20px; /* Initial roundness */
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: background-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease, border-radius 0.4s ease;
+}
+
+.service-card:hover {
+    background-color: var(--accent-yellow);
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    border-radius: 10% 90% 10% 90% / 90% 10% 90% 10%; /* More pronounced morph */
+}
+
+.service-card i {
+    font-size: 3.5em;
+    color: var(--dark-purple);
+    margin-bottom: 20px;
+    transition: color 0.4s ease;
+}
+
+.service-card:hover i {
+    color: var(--medium-blue);
+}
+
+.service-card h3 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    color: var(--dark-purple);
+}
+
+.service-card p {
+    font-size: 1em;
+    line-height: 1.5;
+}
+
+/* --- Contact Section --- */
+.contact-section {
+    background-color: var(--light-blue);
+    color: var(--dark-purple);
+}
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.social-btn {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%; /* Circle shape */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    color: var(--light-blue);
+    background-color: var(--dark-purple);
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Springy transition */
+}
+
+/* Social Button Specific Colors & Hover Effects */
+.social-btn.whatsapp:hover { background-color: #25D366; transform: translateY(-8px) scale(1.1) rotate(5deg); }
+.social-btn.facebook:hover { background-color: #1877F2; transform: translateY(-8px) scale(1.1) rotate(-5deg); }
+.social-btn.snapchat:hover { background-color: #FFFC00; color: #333; transform: translateY(-8px) scale(1.1); } /* Darker text for yellow */
+.social-btn.linkedin:hover { background-color: #0A66C2; transform: translateY(-8px) scale(1.1) rotate(5deg); }
+
+.social-btn:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.note {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 20px;
+}
+
+.note span {
+    background-color: var(--medium-blue);
+    padding: 5px 10px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--dark-purple);
+    color: var(--light-blue);
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5em;
+    }
+
+    h2 {
+        font-size: 2em;
+    }
+
+    .hero-section {
+        min-height: 60vh;
+    }
+
+    .headshot-container {
+        width: 180px;
+        height: 180px;
+        border: 6px solid var(--accent-yellow);
+    }
+
+    .service-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .service-card {
+        max-width: 90%;
+    }
+
+    nav {
+        display: none; /* Hide nav on small screens; for a real portfolio, implement a hamburger menu */
+    }
+
+    header .container {
+        justify-content: center; /* Center logo if nav is hidden */
+    }
+
+    .social-buttons {
+        gap: 15px;
+    }
+
+    .social-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 1.8em;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2em;
+    }
+
+    h2 {
+        font-size: 1.8em;
+    }
+
+    .headshot-container {
+        width: 150px;
+        height: 150px;
+        border: 5px solid var(--accent-yellow);
+    }
+
+    .btn {
+        padding: 12px 25px;
+        font-size: 1em;
+    }
+
+    .service-card {
+        padding: 20px;
+    }
+
+    
+}
+.logo {
+    font-family: 'Pacifico', cursive; /* Change to 'Great Vibes', cursive if you prefer */
+    font-size: 2rem; /* Adjust size as needed */
+    font-weight: normal;
+}
+/* Mobile Styles */
+@media (max-width: 768px) {
+    nav {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav a {
+        margin: 5px 0;
+    }
+
+    .service-cards {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .service-card {
+        margin-bottom: 20px;
+    }
+
+    .logo {
+        font-size: 1.5rem; /* smaller logo on mobile */
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+}
+.headshot {
+    border: 5px solid #ffcc00; /* starting border color (yellow) */
+    border-radius: 50%; /* circle */
+    padding: 5px;
+    animation: borderBeep 1.2s infinite;
+}
+
+@keyframes borderBeep {
+    0%   { border-color: #ffcc00; } /* yellow */
+    50%  { border-color: #00ffff; } /* cyan */
+    100% { border-color: #ffcc00; } /* yellow */
+}
+
+}
